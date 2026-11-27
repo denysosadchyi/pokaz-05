@@ -65,7 +65,9 @@
 
 ## Структура репо
 Теки не створюються наперед: кожна заводиться на тому кроці, якому вона
-знадобиться. Зараз є: `research/`, `research/screens/`, `_nav/`.
+знадобиться. Зараз є: `research/`, `research/screens/`, `research/notes/`, `_nav/`.
+
+Висновки ресерчу — у `research/research.md`.
 
 ## Навігатор
 Нова HTML-сторінка підключає навігатор (`<body data-root="…">` + `_nav/nav.css`,

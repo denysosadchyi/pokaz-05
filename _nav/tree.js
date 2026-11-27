@@ -10,5 +10,11 @@ window.NAV_TREE = [
     pages: [
       { title: "Огляд продукту", href: "index.html" }
     ]
+  },
+  {
+    branch: "Ресерч",
+    pages: [
+      { title: "Зведення ресерчу", href: "research/research.html" }
+    ]
   }
 ];

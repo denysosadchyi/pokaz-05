@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Показ — ресерч: конкуренти, бенчмарк, патерни, висновки</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <style>
+    :root {
+      --bg: #111315;
+      --surface: #181b1e;
+      --surface-2: #1f2327;
+      --line: #2c3136;
+      --text: #e8e6e3;
+      --muted: #a4a9ae;
+      --accent: #8fc4b0;
+      --warn: #e6b86a;
+    }
+    html { background: var(--bg); }
+    body { margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .page { max-width: 1120px; padding: 48px 56px 96px; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+    h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.2; letter-spacing: -.01em; }
+    h2 { margin: 72px 0 8px; font-size: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+    h3 { margin: 36px 0 10px; font-size: 18px; }
+    p { margin: 0 0 14px; max-width: 72ch; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 70ch; }
+    .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .toc a { display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--text); }
+    .toc a:hover { border-color: var(--accent); }
+    .callout { margin: 20px 0; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; max-width: 80ch; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout.warn { border-left-color: var(--warn); }
+    .tag { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 13px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+    .tag.own { color: var(--warn); border-color: #5a4a2c; }
+    .tag.pub { color: var(--accent); border-color: #2f4a40; }
+    .unconfirmed { color: var(--warn); font-style: italic; }
+    .table-wrap { overflow-x: auto; margin: 16px 0 8px; border: 1px solid var(--line); border-radius: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+    th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    thead th { background: var(--surface-2); font-weight: 600; position: sticky; top: 0; }
+    tbody th { background: var(--surface); font-weight: 600; white-space: nowrap; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    td .score { font-weight: 700; font-size: 16px; color: var(--text); }
+    .matrix td { min-width: 150px; }
+    .matrix tbody th { white-space: normal; min-width: 120px; }
+    sup.src, a.src { font-size: 12px; white-space: nowrap; }
+    a.src { text-decoration: none; color: var(--muted); }
+    a.src:hover { color: var(--accent); }
+    ol.cards, ul.cards { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
+    .cards li { padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+    .cards li strong:first-child { display: block; margin-bottom: 4px; }
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 16px 0; }
+    .gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .gallery a { display: block; }
+    .gallery img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #222; }
+    .gallery figcaption { padding: 10px 12px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+    .gallery figcaption b { color: var(--text); font-weight: 600; }
+    details { margin: 12px 0; }
+    summary { cursor: pointer; color: var(--muted); }
+    .big { font-size: 20px; font-weight: 600; max-width: 60ch; }
+    footer { margin-top: 72px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 720px) {
+      .page { padding: 32px 20px 64px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body data-root="../">
+<main class="page">
+
+  <p class="eyebrow">Ресерч · кроки 03–06 · 27.11.2026</p>
+  <h1>Що ми дізналися про ринок і що з цього беремо</h1>
+  <p class="lead">Зведення з <a href="research.md">research/research.md</a>. Ключова задача «Показу» — внести показ лічильника і знати суму. Аудиторії головне — ясність і спокій.</p>
+
+  <ul class="toc" aria-label="Зміст">
+    <li><a href="#competitors">Конкуренти</a></li>
+    <li><a href="#benchmark">Бенчмарк</a></li>
+    <li><a href="#patterns">Патерни</a></li>
+    <li><a href="#conclusions">Висновки</a></li>
+    <li><a href="#screens">Скріни</a></li>
+    <li><a href="#sources">Джерела</a></li>
+  </ul>
+
+  <div class="callout">
+    <p><span class="tag own">Власний акаунт</span> <strong>Нічого.</strong> Теки <code>research/screens/own/</code> немає, тому скринів особистого кабінету і фактів з них тут немає. Ще раз перевірено перед публікацією 27.11.2026.</p>
+    <p><span class="tag pub">Публічні сторінки</span> Усе інше взято з сайтів і довідки компаній (Playwright, 27.11.2026) та з App Store (публічний iTunes API). Кабінети за логіном позначено як «доступ обмежений». Google Play і демо-відео ми не переглядали.</p>
+  </div>
+
+  <!-- ============ КОНКУРЕНТИ ============ -->
+  <h2 id="competitors">Конкуренти</h2>
+  <p>П'ять компаній з трьох груп:</p>
+  <ul>
+    <li><strong>YASNO</strong> — хард, постачальник;</li>
+    <li><strong>ДТЕК Київські електромережі</strong> — хард, оператор мережі (ОСР);</li>
+    <li><strong>Portmone</strong> — софт, платіжний сервіс;</li>
+    <li><strong>Octopus Energy</strong> і <strong>OVO Energy</strong> — аспіраційні, UK.</li>
+  </ul>
+  <p>Повна матриця — у <a href="notes/04-matrix.md">notes/04-matrix.md</a>.</p>
+
+  <div class="table-wrap">
+    <table class="matrix">
+      <thead>
+        <tr><th scope="col">Вісь</th><th scope="col">YASNO</th><th scope="col">ДТЕК КЕМ</th><th scope="col">Portmone</th><th scope="col">Octopus</th><th scope="col">OVO</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">А. Перший екран</th>
+          <td>Маркетинговий герой «Інноваційний постачальник світла та газу» і банер «Чорна п'ятниця». «Передати показання» вбудовано в речення <a class="src" href="#src-S1">[S1]</a></td>
+          <td>Модалка-попередження про стабілізаційні відключення, під нею пошук адреси <a class="src" href="#src-S6">[S6]</a></td>
+          <td>Каталог усіх платежів. «Сплатити комуналку» — одна з шести дій <a class="src" href="#src-S9">[S9]</a></td>
+          <td>Продаж: «Join the UK's most popular energy supplier» і поштовий індекс <a class="src" href="#src-S13">[S13]</a></td>
+          <td>Продаж: «Fix now to beat price rises». Картки показу й рахунку ведуть на логін <a class="src" href="#src-S18">[S18]</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Б. Внести показ і знати суму</th>
+          <td>Показ без логіну: об'єкт або особовий рахунок → «Надіслати» <a class="src" href="#src-S2">[S2]</a>. Сума на окремій сторінці «Оплата», адресу вводять удруге <a class="src" href="#src-S3">[S3]</a></td>
+          <td>Показ без логіну за особовим рахунком і адресою <a class="src" href="#src-S7">[S7]</a>. Суми немає, бо ОСР рахунку не виставляє</td>
+          <td>Показ не приймає: «передавайте їх безпосередньо вашим операторам систем розподілу або через сервіси YASNO» <a class="src" href="#src-S11">[S11]</a></td>
+          <td>Після логіну (доступ обмежений). Ще можна у відповідь на нагадування або фото на e-mail <a class="src" href="#src-S14">[S14]</a>. Є пояснення рахунку <a class="src" href="#src-S15">[S15]</a></td>
+          <td>Після логіну (доступ обмежений). За довідкою — останній прийнятий показ і поля день/ніч <a class="src" href="#src-S19">[S19]</a></td>
+        </tr>
+        <tr>
+          <th scope="row">В. Ясність і спокій</th>
+          <td>Частково: форма проста <a class="src" href="#src-S2">[S2]</a>, але перший екран продає, а показ і сума розведені <a class="src" href="#src-S1">[S1–S3]</a>. Відгуки про «жовтий спінер» <a class="src" href="#src-S5">[S5]</a></td>
+          <td>Ні: тривожна модалка і службовий текст <a class="src" href="#src-S6">[S6]</a> <a class="src" href="#src-S7">[S7]</a></td>
+          <td>Слабко: сторінка ясна, але сама собі суперечить щодо показів <a class="src" href="#src-S11">[S11]</a>. Відгук: «Совсем не интуитивно» <a class="src" href="#src-S12">[S12]</a></td>
+          <td>Так, у текстах: «don't worry… our verification system should catch it» <a class="src" href="#src-S16a">[S16a]</a></td>
+          <td>Так, у флоу: видно останній прийнятий показ і як виправити помилку <a class="src" href="#src-S19">[S19]</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Г. Як задача завершується</th>
+          <td>«Надіслати», а що далі — доступ обмежений <a class="src" href="#src-S2">[S2]</a>. Оплата карткою або Google Pay <a class="src" href="#src-S3">[S3]</a></td>
+          <td>Що після Enter — доступ обмежений <a class="src" href="#src-S7">[S7]</a></td>
+          <td>Оплата карткою, підтвердження показу немає <a class="src" href="#src-S11">[S11]</a></td>
+          <td>Гейміфікація «wheel of fortune» <a class="src" href="#src-S14">[S14]</a>. Сам екран — доступ обмежений</td>
+          <td>Обіцяно «your reading's been accepted» <a class="src" href="#src-S19">[S19]</a>. Сам екран — доступ обмежений</td>
+        </tr>
+        <tr>
+          <th scope="row">Д. Мова</th>
+          <td>Українська <a class="src" href="#src-S1">[S1–S4]</a></td>
+          <td>Українська <a class="src" href="#src-S6">[S6]</a> <a class="src" href="#src-S7">[S7]</a></td>
+          <td>Українська, є перемикач <a class="src" href="#src-S9">[S9]</a></td>
+          <td>Англійська <a class="src" href="#src-S13">[S13–S17]</a></td>
+          <td>Англійська <a class="src" href="#src-S18">[S18–S22]</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>Три спільні патерни ринку</h3>
+      <ol class="cards">
+        <li><strong>Почати можна без логіну</strong> — за особовим рахунком або адресою <a class="src" href="#src-S2">[S2]</a> <a class="src" href="#src-S7">[S7]</a> <a class="src" href="#src-S11">[S11]</a></li>
+        <li><strong>Перший екран продає або тривожить</strong> — до показу й суми треба йти кнопкою чи логіном <a class="src" href="#src-S1">[S1]</a> <a class="src" href="#src-S6">[S6]</a> <a class="src" href="#src-S9">[S9]</a> <a class="src" href="#src-S13">[S13]</a> <a class="src" href="#src-S18">[S18]</a></li>
+        <li><strong>Показ і сума — окремі кроки</strong>, часто в різних місцях <a class="src" href="#src-S2">[S2]</a> <a class="src" href="#src-S3">[S3]</a> <a class="src" href="#src-S7">[S7]</a> <a class="src" href="#src-S11">[S11]</a> <a class="src" href="#src-S19">[S19]</a></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Три відмінності</h3>
+      <ol class="cards">
+        <li><strong>Підтвердження «прийнято»</strong> — явно лише в OVO <a class="src" href="#src-S19">[S19]</a>. У YASNO і ДТЕК без справжнього рахунку результату не видно <a class="src" href="#src-S2">[S2]</a> <a class="src" href="#src-S7">[S7]</a></li>
+        <li><strong>Тон</strong> — британці заспокоюють <a class="src" href="#src-S16a">[S16a]</a>, ДТЕК тривожить <a class="src" href="#src-S6">[S6]</a>, YASNO гучний у маркетингу <a class="src" href="#src-S1">[S1]</a></li>
+        <li><strong>Хто приймає показ</strong> — в Україні показ іде до ОСР, а рахунок від постачальника, і людина натрапляє на цей поділ у попередженнях <a class="src" href="#src-S7">[S7]</a> <a class="src" href="#src-S11">[S11]</a>. У UK усе в одному кабінеті <a class="src" href="#src-S14">[S14]</a> <a class="src" href="#src-S19">[S19]</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ============ БЕНЧМАРК ============ -->
+  <h2 id="benchmark">Бенчмарк</h2>
+  <p class="big">Вимір: «Як задача завершується». Після «Надіслати» людина не бачить, що показ прийнято, коли і ким, і яку суму він дає.</p>
+  <p>На ринку це найслабша вісь щодо ясності й спокою — головного для аудиторії з брифу (матриця, вісь Г). Деталі — у <a href="notes/05-benchmark.md">notes/05-benchmark.md</a>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Критерій (1–5)</th><th scope="col">Wise</th><th scope="col">Stripe</th><th scope="col">Gmail</th><th scope="col">Нова пошта</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">К1 Явний результат</th><td><span class="score">5</span> <a class="src" href="#src-B1">[B1]</a></td><td><span class="score">5</span> <a class="src" href="#src-B10">[B10]</a></td><td><span class="score">5</span> <a class="src" href="#src-B8">[B8]</a></td><td><span class="score">4</span> <a class="src" href="#src-B7">[B7]</a></td></tr>
+        <tr><th scope="row">К2 Конкретика</th><td><span class="score">5</span> <a class="src" href="#src-B3">[B3]</a></td><td><span class="score">5</span> <a class="src" href="#src-B10">[B10]</a></td><td><span class="score">2</span> <a class="src" href="#src-B8">[B8]</a></td><td><span class="score">3</span> <a class="src" href="#src-B7">[B7]</a></td></tr>
+        <tr><th scope="row">К3 Етапи після дії</th><td><span class="score">5</span> <a class="src" href="#src-B1">[B1]</a></td><td><span class="score">3</span> <a class="src" href="#src-B11">[B11]</a></td><td><span class="score">1</span> <a class="src" href="#src-B8">[B8]</a></td><td><span class="score">4</span> <a class="src" href="#src-B7">[B7]</a></td></tr>
+        <tr><th scope="row">К4 Очікування за часом</th><td><span class="score">5</span> <a class="src" href="#src-B3">[B3]</a></td><td><span class="score">2</span> <a class="src" href="#src-B10">[B10]</a></td><td><span class="score">3</span> <a class="src" href="#src-B8">[B8]</a></td><td><span class="score">2</span> <a class="src" href="#src-B7">[B7]</a></td></tr>
+        <tr><th scope="row">К5 Право на помилку</th><td><span class="score">4</span> <a class="src" href="#src-B4">[B4]</a></td><td><span class="score">2</span> <a class="src" href="#src-B11">[B11]</a></td><td><span class="score">5</span> <a class="src" href="#src-B8">[B8]</a></td><td><span class="score">4</span> <a class="src" href="#src-B7">[B7]</a></td></tr>
+        <tr><th scope="row">К6 Доказ на руках</th><td><span class="score">5</span> <a class="src" href="#src-B3">[B3]</a></td><td><span class="score">5</span> <a class="src" href="#src-B11">[B11]</a></td><td><span class="score">3</span> <a class="src" href="#src-B8">[B8]</a></td><td><span class="score">2</span> <a class="src" href="#src-B6">[B6]</a></td></tr>
+        <tr><th scope="row">К7 Чесність стану</th><td><span class="score">4</span> <a class="src" href="#src-B2">[B2]</a></td><td><span class="score">5</span> <a class="src" href="#src-B11">[B11]</a></td><td><span class="score">4</span> <a class="src" href="#src-B8">[B8]</a></td><td><span class="score">2</span> <a class="src" href="#src-B7">[B7]</a></td></tr>
+        <tr><th scope="row">К8 Спокійний тон</th><td><span class="score">5</span> <a class="src" href="#src-B3">[B3]</a></td><td><span class="score">3</span> <a class="src" href="#src-B11">[B11]</a></td><td><span class="score">4</span> <a class="src" href="#src-B8">[B8]</a></td><td><span class="score">2</span> <a class="src" href="#src-B6">[B6]</a></td></tr>
+        <tr><th scope="row">Сума з 40</th><td><span class="score">38</span></td><td><span class="score">30</span></td><td><span class="score">27</span></td><td><span class="score">23</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><small>Оцінки — наше експертне судження за публічними матеріалами. На людях їх не вимірювали. Domino's Tracker не оцінювали: з України сайт недоступний <a class="src" href="#src-B12">[B12]</a>.</small></p>
+
+  <h3>Топ-3 механізми для MVP</h3>
+  <ol class="cards">
+    <li><strong>1. Таймлайн статусу показу: «Отримано → Прийнято → Сума нарахована», з датами</strong> Як у Wise: кожен етап має назву і пояснення одним реченням <a class="src" href="#src-B1">[B1]</a>. Це закриває питання з брифу «чи прийняли показ?», якого не закриває жоден конкурент <a class="src" href="#src-S2">[S2]</a> <a class="src" href="#src-S7">[S7]</a> <a class="src" href="#src-S11">[S11]</a>.</li>
+    <li><strong>2. «Виправити показ» з названим строком</strong> У Gmail «Undo» стоїть прямо в повідомленні <a class="src" href="#src-B8">[B8]</a>. OVO дозволяє того ж дня надіслати показ ще раз <a class="src" href="#src-S19">[S19]</a>. Помилка перестає бути фатальною.</li>
+    <li><strong>3. Квитанція показу і чесний статус</strong> Stripe надсилає квитанцію лише після справжнього успіху <a class="src" href="#src-B11">[B11]</a>. Wise пояснює, чим «Complete» відрізняється від «дійшло» <a class="src" href="#src-B2">[B2]</a>. У нас «прийнято» не можна плутати з «надіслано».</li>
+  </ol>
+
+  <div class="callout warn">
+    <p><strong>Не спрацює: точний прогноз часу</strong> («сума буде о 14:00»), як прогноз приїзду в Новій пошті. Ми не контролюємо, коли ОСР обробить показ, а інтеграція з ОСР поза обсягом MVP (бриф). У відгуках на Нову пошту пишуть: «Краще вже приберіть цю функцію аніж давайте хибну інформацію» <a class="src" href="#src-B7">[B7]</a>.</p>
+  </div>
+
+  <!-- ============ ПАТЕРНИ ============ -->
+  <h2 id="patterns">Патерни</h2>
+  <p class="big">Ключова задача: людина вносить показ лічильника і одразу бачить, що його прийнято і скільки платити.</p>
+  <p>Розглянули п'ять патернів. Деталі — у <a href="notes/06-patterns.md">notes/06-patterns.md</a>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Патерн</th><th scope="col">Хто починає</th><th scope="col">Кроків до суми</th><th scope="col">Для «Показу»</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Одне поле на головному екрані</th><td>людина</td><td>1–2</td><td><strong>Обраний</strong></td></tr>
+        <tr><th scope="row">Фото з розпізнаванням</th><td>людина</td><td>2–3</td><td>Другий — як кнопка біля того самого поля</td></tr>
+        <tr><th scope="row">Покроковий візард</th><td>людина</td><td>4–6</td><td>Лише для першого налаштування об'єкта</td></tr>
+        <tr><th scope="row">Нагадування з відповіддю в одну дію</th><td>сервіс</td><td>1</td><td>Пізніше: немає каналу й бекенду</td></tr>
+        <tr><th scope="row">Автоматичне зчитування</th><td>лічильник</td><td>0</td><td>Не підходить</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><small>Кількість кроків — наша оцінка, <span class="unconfirmed">дані не підтверджені</span>.</small></p>
+
+  <h3>Чому «одне поле на головному»</h3>
+  <ol class="cards">
+    <li><strong>Ключова задача і є головний екран</strong> Бриф: «Усе інше — вторинне і не має заважати цьому шляху». Цей екран закриває розрив ринку, де показ і сума лежать на різних сторінках <a class="src" href="#src-S2">[S2]</a> <a class="src" href="#src-S3">[S3]</a>.</li>
+    <li><strong>«Тиха ясність»</strong> Бриф: «мало елементів на екрані, одна головна дія», а великі цифри показу й суми — головні герої. Тут вони стоять поруч, а не розходяться по кроках.</li>
+    <li><strong>MVP описує саме цей компонент</strong> Поле з попереднім показом, перевірка на аномалію, «прийнято» з датою і сума одразу. Що з клавіатури на десктопі це швидше, ніж камерою, — <span class="unconfirmed">дані не підтверджені</span>.</li>
+    <li><strong>Прецедент з ринку</strong> OVO показує біля поля останній прийнятий показ <a class="src" href="#src-S19">[S19]</a>. На Octopus скаржаться, що попереднього показу не видно <a class="src" href="#src-S17">[S17]</a>.</li>
+  </ol>
+  <p><strong>Автоматичне зчитування не підходить.</strong> Без бекенду й інтеграції з ОСР його нема чим живити, і воно прибирає момент, коли людина сама бачить «прийнято». Що в Україні дистанційне зчитування є лише в частини споживачів — <span class="unconfirmed">дані не підтверджені</span>.</p>
+
+  <!-- ============ ВИСНОВКИ ============ -->
+  <h2 id="conclusions">Висновки: прогалини → гіпотези</h2>
+  <p>Гіпотези ще не перевірені на людях. Кожну перевіряємо на прототипі.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">#</th><th scope="col">Прогалина ринку</th><th scope="col">Гіпотеза для «Показу»</th><th scope="col">Звідки</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>Після «Надіслати» не видно, що показ прийнято <a class="src" href="#src-S2">[S2]</a> <a class="src" href="#src-S7">[S7]</a> <a class="src" href="#src-S11">[S11]</a></td><td>Таймлайн «Отримано → Прийнято → Сума» з датами знімає сумнів, чи прийнято показ</td><td>Конкуренти → Бенчмарк</td></tr>
+        <tr><th scope="row">2</th><td>Показ і сума на різних сторінках, адресу вводять двічі <a class="src" href="#src-S2">[S2]</a> <a class="src" href="#src-S3">[S3]</a></td><td>Сума на тому самому місці, що й поле показу, вкладає весь шлях у 60 секунд</td><td>Конкуренти → Патерни</td></tr>
+        <tr><th scope="row">3</th><td>Перший екран продає або тривожить <a class="src" href="#src-S1">[S1]</a> <a class="src" href="#src-S6">[S6]</a> <a class="src" href="#src-S18">[S18]</a></td><td>Перший екран — це обраний об'єкт і поле показу без промо, тож людина починає задачу без пошуку</td><td>Конкуренти → Патерни</td></tr>
+        <tr><th scope="row">4</th><td>Як виправити помилку, видно лише в OVO <a class="src" href="#src-S19">[S19]</a> <a class="src" href="#src-S16a">[S16a]</a></td><td>«Виправити показ» з названим строком робить введення спокійнішим</td><td>Бенчмарк</td></tr>
+        <tr><th scope="row">5</th><td>«Прийнято» легко сплутати з «надіслано» <a class="src" href="#src-S11">[S11]</a> <a class="src" href="#src-B2">[B2]</a></td><td>Чесне розрізнення статусів і названий отримувач показу зменшують питання «де мій показ?»</td><td>Конкуренти → Бенчмарк</td></tr>
+        <tr><th scope="row">6</th><td>Попереднього показу не видно під час введення <a class="src" href="#src-S17">[S17]</a></td><td>Попередній показ поруч із полем зменшує кількість помилок і пояснює перевірку на аномалію</td><td>Патерни</td></tr>
+        <tr><th scope="row">7</th><td>Відключення перетягують увагу на першому екрані <a class="src" href="#src-S4">[S4]</a> <a class="src" href="#src-S6">[S6]</a></td><td>Спокійний рядок під полем замість модалки. Як людина обирає між відключеннями і показом — <span class="unconfirmed">дані не підтверджені</span></td><td>Конкуренти</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <p><strong>Питання до PM з кроку 04 відкриті:</strong></p>
+    <ul>
+      <li>кому передаємо показ — ОСР чи постачальнику;</li>
+      <li>чи потрібен логін на першому візиті;</li>
+      <li>як показувати відключення.</li>
+    </ul>
+    <p>Без відповіді на перше гіпотези 1 і 5 у реальному продукті можна лише імітувати в прототипі.</p>
+  </div>
+
+  <!-- ============ СКРІНИ ============ -->
+  <h2 id="screens">Скріни</h2>
+  <p>Усі з публічних сторінок, 1440 px завширшки, знято 27.11.2026. Натисніть на скрин, щоб відкрити його повністю.</p>
+
+  <h3>Конкуренти (крок 04)</h3>
+  <div class="gallery">
+    <figure><a href="screens/04-yasno-01-home.png"><img src="screens/04-yasno-01-home.png" alt="YASNO, головна: жовтий маркетинговий герой" loading="lazy"></a><figcaption><b>YASNO</b> · головна <a class="src" href="#src-S1">[S1]</a></figcaption></figure>
+    <figure><a href="screens/04-yasno-02-indicators.png"><img src="screens/04-yasno-02-indicators.png" alt="YASNO, форма передачі показань без логіну" loading="lazy"></a><figcaption><b>YASNO</b> · передача показань <a class="src" href="#src-S2">[S2]</a></figcaption></figure>
+    <figure><a href="screens/04-yasno-03-payment.png"><img src="screens/04-yasno-03-payment.png" alt="YASNO, сторінка оплати з повторним вибором об'єкта" loading="lazy"></a><figcaption><b>YASNO</b> · оплата <a class="src" href="#src-S3">[S3]</a></figcaption></figure>
+    <figure><a href="screens/04-yasno-04-outages.png"><img src="screens/04-yasno-04-outages.png" alt="YASNO, графік відключень Київ" loading="lazy"></a><figcaption><b>YASNO</b> · відключення <a class="src" href="#src-S4">[S4]</a></figcaption></figure>
+    <figure><a href="screens/04-dtek-01-shutdowns.png"><img src="screens/04-dtek-01-shutdowns.png" alt="ДТЕК КЕМ, модалка-попередження про відключення" loading="lazy"></a><figcaption><b>ДТЕК КЕМ</b> · відключення, модалка <a class="src" href="#src-S6">[S6]</a></figcaption></figure>
+    <figure><a href="screens/04-dtek-01b-shutdowns-no-modal.png"><img src="screens/04-dtek-01b-shutdowns-no-modal.png" alt="ДТЕК КЕМ, пошук відключень за адресою" loading="lazy"></a><figcaption><b>ДТЕК КЕМ</b> · відключення без модалки <a class="src" href="#src-S6">[S6]</a></figcaption></figure>
+    <figure><a href="screens/04-dtek-02-meter.png"><img src="screens/04-dtek-02-meter.png" alt="ДТЕК КЕМ, передача показів за особовим рахунком" loading="lazy"></a><figcaption><b>ДТЕК КЕМ</b> · покази <a class="src" href="#src-S7">[S7]</a></figcaption></figure>
+    <figure><a href="screens/04-dtek-03-cabinet-login.png"><img src="screens/04-dtek-03-cabinet-login.png" alt="ДТЕК КЕМ, вхід у кабінет" loading="lazy"></a><figcaption><b>ДТЕК КЕМ</b> · вхід, доступ обмежений <a class="src" href="#src-S8">[S8]</a></figcaption></figure>
+    <figure><a href="screens/04-portmone-01-home.png"><img src="screens/04-portmone-01-home.png" alt="Portmone, головна з каталогом платежів" loading="lazy"></a><figcaption><b>Portmone</b> · головна <a class="src" href="#src-S9">[S9]</a></figcaption></figure>
+    <figure><a href="screens/04-portmone-02-communal.png"><img src="screens/04-portmone-02-communal.png" alt="Portmone, комуналка Київ" loading="lazy"></a><figcaption><b>Portmone</b> · комуналка <a class="src" href="#src-S10">[S10]</a></figcaption></figure>
+    <figure><a href="screens/04-portmone-03-yasno-pay.png"><img src="screens/04-portmone-03-yasno-pay.png" alt="Portmone, оплата YASNO з одним полем особового рахунку" loading="lazy"></a><figcaption><b>Portmone</b> · оплата YASNO <a class="src" href="#src-S11">[S11]</a></figcaption></figure>
+    <figure><a href="screens/04-octopus-01-home.png"><img src="screens/04-octopus-01-home.png" alt="Octopus Energy, головна" loading="lazy"></a><figcaption><b>Octopus</b> · головна <a class="src" href="#src-S13">[S13]</a></figcaption></figure>
+    <figure><a href="screens/04-octopus-02-read-meter.png"><img src="screens/04-octopus-02-read-meter.png" alt="Octopus, довідка як подати показ" loading="lazy"></a><figcaption><b>Octopus</b> · як подати показ <a class="src" href="#src-S14">[S14]</a></figcaption></figure>
+    <figure><a href="screens/04-octopus-03-statement.png"><img src="screens/04-octopus-03-statement.png" alt="Octopus, пояснення рахунку" loading="lazy"></a><figcaption><b>Octopus</b> · пояснення рахунку <a class="src" href="#src-S15">[S15]</a></figcaption></figure>
+    <figure><a href="screens/04-octopus-04-login.png"><img src="screens/04-octopus-04-login.png" alt="Octopus, вхід" loading="lazy"></a><figcaption><b>Octopus</b> · вхід, доступ обмежений <a class="src" href="#src-S16">[S16]</a></figcaption></figure>
+    <figure><a href="screens/04-ovo-01-home.png"><img src="screens/04-ovo-01-home.png" alt="OVO Energy, головна" loading="lazy"></a><figcaption><b>OVO</b> · головна <a class="src" href="#src-S18">[S18]</a></figcaption></figure>
+    <figure><a href="screens/04-ovo-02-submit-reading.png"><img src="screens/04-ovo-02-submit-reading.png" alt="OVO, довідка як подати показ" loading="lazy"></a><figcaption><b>OVO</b> · як подати показ <a class="src" href="#src-S19">[S19]</a></figcaption></figure>
+    <figure><a href="screens/04-ovo-03-bill-guide.png"><img src="screens/04-ovo-03-bill-guide.png" alt="OVO, гід як читати рахунок" loading="lazy"></a><figcaption><b>OVO</b> · як читати рахунок <a class="src" href="#src-S20">[S20]</a></figcaption></figure>
+    <figure><a href="screens/04-ovo-04-login.png"><img src="screens/04-ovo-04-login.png" alt="OVO, вхід" loading="lazy"></a><figcaption><b>OVO</b> · вхід, доступ обмежений <a class="src" href="#src-S21">[S21]</a></figcaption></figure>
+  </div>
+
+  <h3>Бенчмарк (крок 05)</h3>
+  <div class="gallery">
+    <figure><a href="screens/05-wise-01-status.png"><img src="screens/05-wise-01-status.png" alt="Wise, довідка про статуси переказу" loading="lazy"></a><figcaption><b>Wise</b> · статуси переказу <a class="src" href="#src-B1">[B1]</a></figcaption></figure>
+    <figure><a href="screens/05-wise-02-complete.png"><img src="screens/05-wise-02-complete.png" alt="Wise, чому Complete, а гроші ще не дійшли" loading="lazy"></a><figcaption><b>Wise</b> · «Complete» ≠ дійшло <a class="src" href="#src-B2">[B2]</a></figcaption></figure>
+    <figure><a href="screens/05-wise-03-arrive.png"><img src="screens/05-wise-03-arrive.png" alt="Wise, коли надійдуть гроші" loading="lazy"></a><figcaption><b>Wise</b> · коли надійдуть <a class="src" href="#src-B3">[B3]</a></figcaption></figure>
+    <figure><a href="screens/05-novaposhta-01-tracking.png"><img src="screens/05-novaposhta-01-tracking.png" alt="Нова пошта, відстеження посилки з опитуванням поверх" loading="lazy"></a><figcaption><b>Нова пошта</b> · відстеження <a class="src" href="#src-B6">[B6]</a></figcaption></figure>
+    <figure><a href="screens/05-gmail-01-undo-send.png"><img src="screens/05-gmail-01-undo-send.png" alt="Gmail Help, надіслати і скасувати лист" loading="lazy"></a><figcaption><b>Gmail</b> · Undo send <a class="src" href="#src-B8">[B8]</a></figcaption></figure>
+    <figure><a href="screens/05-stripe-01-receipts.png"><img src="screens/05-stripe-01-receipts.png" alt="Stripe Docs, квитанції" loading="lazy"></a><figcaption><b>Stripe</b> · квитанції <a class="src" href="#src-B11">[B11]</a></figcaption></figure>
+    <figure><a href="screens/05-stripe-02-success-page.png"><img src="screens/05-stripe-02-success-page.png" alt="Stripe Docs, сторінка успіху" loading="lazy"></a><figcaption><b>Stripe</b> · сторінка успіху <a class="src" href="#src-B10">[B10]</a></figcaption></figure>
+  </div>
+
+  <!-- ============ ДЖЕРЕЛА ============ -->
+  <h2 id="sources">Джерела</h2>
+  <p>Усі джерела — публічні сторінки <span class="tag pub">публічне</span>, станом на 27.11.2026.</p>
+  <details open>
+    <summary>Показати список (S1–S22, B1–B12)</summary>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">#</th><th scope="col">Що</th><th scope="col">Посилання</th></tr></thead>
+        <tbody>
+          <tr id="src-S1"><th scope="row">S1</th><td>YASNO, головна</td><td><a href="https://yasno.ua/">yasno.ua</a></td></tr>
+          <tr id="src-S2"><th scope="row">S2</th><td>YASNO, передача показань</td><td><a href="https://yasno.ua/indicators">yasno.ua/indicators</a></td></tr>
+          <tr id="src-S3"><th scope="row">S3</th><td>YASNO, оплата</td><td><a href="https://yasno.ua/payment">yasno.ua/payment</a></td></tr>
+          <tr id="src-S4"><th scope="row">S4</th><td>YASNO, відключення</td><td><a href="https://static.yasno.ua/kyiv/outages">static.yasno.ua/kyiv/outages</a></td></tr>
+          <tr id="src-S5"><th scope="row">S5</th><td>YASNO Mobile, App Store UA</td><td><a href="https://apps.apple.com/ua/app/yasno-mobile/id6446357858">apps.apple.com</a></td></tr>
+          <tr id="src-S6"><th scope="row">S6</th><td>ДТЕК КЕМ, відключення</td><td><a href="https://www.dtek-kem.com.ua/ua/shutdowns">dtek-kem.com.ua/ua/shutdowns</a></td></tr>
+          <tr id="src-S7"><th scope="row">S7</th><td>ДТЕК КЕМ, покази</td><td><a href="https://www.dtek-kem.com.ua/ua/meter">dtek-kem.com.ua/ua/meter</a></td></tr>
+          <tr id="src-S8"><th scope="row">S8</th><td>ДТЕК КЕМ, вхід у кабінет</td><td><a href="https://my.dtek-kem.com.ua/">my.dtek-kem.com.ua</a></td></tr>
+          <tr id="src-S9"><th scope="row">S9</th><td>Portmone, головна</td><td><a href="https://www.portmone.com.ua/">portmone.com.ua</a></td></tr>
+          <tr id="src-S10"><th scope="row">S10</th><td>Portmone, комуналка Київ</td><td><a href="https://www.portmone.com.ua/catalog/communal/kyiv">portmone.com.ua/catalog/communal/kyiv</a></td></tr>
+          <tr id="src-S11"><th scope="row">S11</th><td>Portmone, оплата YASNO</td><td><a href="https://www.portmone.com.ua/r3/oplatyty-communaljni-poslugi-kyiv-energo-poslugy-kyiv">portmone.com.ua/r3/…</a></td></tr>
+          <tr id="src-S12"><th scope="row">S12</th><td>Portmone, App Store UA</td><td><a href="https://apps.apple.com/ua/app/portmone/id587804458">apps.apple.com</a></td></tr>
+          <tr id="src-S13"><th scope="row">S13</th><td>Octopus, головна</td><td><a href="https://octopus.energy/">octopus.energy</a></td></tr>
+          <tr id="src-S14"><th scope="row">S14</th><td>Octopus, як подати показ</td><td><a href="https://octopus.energy/help-and-faqs/articles/how-do-i-read-my-meter/">octopus.energy/help-and-faqs/…</a></td></tr>
+          <tr id="src-S15"><th scope="row">S15</th><td>Octopus, пояснення рахунку</td><td><a href="https://octopus.energy/help-and-faqs/articles/i-need-help-with-my-energy-bill/">octopus.energy/help-and-faqs/…</a></td></tr>
+          <tr id="src-S16"><th scope="row">S16</th><td>Octopus, вхід</td><td><a href="https://octopus.energy/login/">octopus.energy/login</a></td></tr>
+          <tr id="src-S16a"><th scope="row">S16a</th><td>Octopus, помилковий показ</td><td><a href="https://octopus.energy/help-and-faqs/articles/i-accidentally-sent-an-incorrect-reading-what-should-i-do/">octopus.energy/help-and-faqs/…</a></td></tr>
+          <tr id="src-S17"><th scope="row">S17</th><td>Octopus, App Store GB</td><td><a href="https://apps.apple.com/gb/app/octopus-energy/id1093452209">apps.apple.com</a></td></tr>
+          <tr id="src-S18"><th scope="row">S18</th><td>OVO, головна</td><td><a href="https://www.ovoenergy.com/">ovoenergy.com</a></td></tr>
+          <tr id="src-S19"><th scope="row">S19</th><td>OVO, як подати показ</td><td><a href="https://www.ovoenergy.com/help/article/how-to-submit-your-gas-and-electricity-readings">ovoenergy.com/help/…</a></td></tr>
+          <tr id="src-S20"><th scope="row">S20</th><td>OVO, як читати рахунок</td><td><a href="https://www.ovoenergy.com/guides/energy-guides/understanding-your-energy-bill">ovoenergy.com/guides/…</a></td></tr>
+          <tr id="src-S21"><th scope="row">S21</th><td>OVO, вхід</td><td><a href="https://account.ovoenergy.com/meter-readings">account.ovoenergy.com</a></td></tr>
+          <tr id="src-S22"><th scope="row">S22</th><td>OVO, App Store GB</td><td><a href="https://apps.apple.com/gb/app/ovo-energy/id626316021">apps.apple.com</a></td></tr>
+          <tr id="src-B1"><th scope="row">B1</th><td>Wise, статус переказу</td><td><a href="https://wise.com/help/articles/2452305/how-do-i-check-my-transfers-status">wise.com/help/…</a></td></tr>
+          <tr id="src-B2"><th scope="row">B2</th><td>Wise, «Complete», а гроші ще не дійшли</td><td><a href="https://wise.com/help/articles/2977950/why-does-it-say-my-transfers-complete-when-the-money-hasnt-arrived-yet">wise.com/help/…</a></td></tr>
+          <tr id="src-B3"><th scope="row">B3</th><td>Wise, коли надійдуть гроші</td><td><a href="https://wise.com/help/articles/2941900/when-will-my-money-arrive">wise.com/help/…</a></td></tr>
+          <tr id="src-B4"><th scope="row">B4</th><td>Wise, скасування переказу</td><td><a href="https://wise.com/help/articles/2971625/how-do-i-cancel-my-transfer">wise.com/help/…</a></td></tr>
+          <tr id="src-B5"><th scope="row">B5</th><td>Wise, App Store UA</td><td><a href="https://apps.apple.com/ua/app/wise-global-money/id612261027">apps.apple.com</a></td></tr>
+          <tr id="src-B6"><th scope="row">B6</th><td>Нова пошта, відстеження</td><td><a href="https://novaposhta.ua/tracking">novaposhta.ua/tracking</a></td></tr>
+          <tr id="src-B7"><th scope="row">B7</th><td>Nova Post, App Store UA</td><td><a href="https://apps.apple.com/ua/app/nova-post/id1644647080">apps.apple.com</a></td></tr>
+          <tr id="src-B8"><th scope="row">B8</th><td>Gmail Help, надіслати / скасувати</td><td><a href="https://support.google.com/mail/answer/2819488?hl=en">support.google.com</a></td></tr>
+          <tr id="src-B9"><th scope="row">B9</th><td>Gmail, App Store UA</td><td><a href="https://apps.apple.com/ua/app/gmail-email-by-google/id422689480">apps.apple.com</a></td></tr>
+          <tr id="src-B10"><th scope="row">B10</th><td>Stripe Docs, сторінка успіху</td><td><a href="https://docs.stripe.com/payments/checkout/custom-success-page">docs.stripe.com</a></td></tr>
+          <tr id="src-B11"><th scope="row">B11</th><td>Stripe Docs, квитанції</td><td><a href="https://docs.stripe.com/receipts">docs.stripe.com/receipts</a></td></tr>
+          <tr id="src-B12"><th scope="row">B12</th><td>Domino's, недоступний з України</td><td><a href="https://www.dominos.co.uk/pizza-tracker">dominos.co.uk</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <footer>Джерело правди — <a href="research.md">research/research.md</a> і нотатки в <a href="notes/">research/notes/</a>. Бриф — <a href="../CLAUDE.md">CLAUDE.md</a>.</footer>
+</main>
+<script src="../_nav/tree.js"></script>
+<script src="../_nav/nav.js"></script>
+</body>
+</html>
