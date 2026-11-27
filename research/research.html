@@ -31,14 +31,15 @@
     .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
     .toc a { display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--text); }
     .toc a:hover { border-color: var(--accent); }
-    .callout { margin: 20px 0; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; max-width: 80ch; }
+    .callout { margin: 20px 0; padding: 16px 20px; background: #16201d; border: 1px solid #2f4a40; border-radius: 8px; max-width: 80ch; }
     .callout p:last-child { margin-bottom: 0; }
-    .callout.warn { border-left-color: var(--warn); }
+    .callout.warn { background: #211d15; border-color: #5a4a2c; }
     .tag { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 13px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
     .tag.own { color: var(--warn); border-color: #5a4a2c; }
     .tag.pub { color: var(--accent); border-color: #2f4a40; }
     .unconfirmed { color: var(--warn); font-style: italic; }
-    .table-wrap { overflow-x: auto; margin: 16px 0 8px; border: 1px solid var(--line); border-radius: 8px; }
+    .table-wrap { overflow-x: auto; margin: 16px 0 8px; }
+    .table-wrap table { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
     th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
     thead th { background: var(--surface-2); font-weight: 600; position: sticky; top: 0; }
@@ -62,7 +63,7 @@
     .gallery figcaption b { color: var(--text); font-weight: 600; }
     details { margin: 12px 0; }
     summary { cursor: pointer; color: var(--muted); }
-    .big { font-size: 20px; font-weight: 600; max-width: 60ch; }
+    .big { font-size: 20px; line-height: 1.45; font-weight: 600; max-width: 60ch; }
     footer { margin-top: 72px; color: var(--muted); font-size: 14px; }
     @media (max-width: 720px) {
       .page { padding: 32px 20px 64px; }
