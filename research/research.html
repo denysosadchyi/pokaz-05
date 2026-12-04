@@ -50,7 +50,8 @@
     }
     .toc a:hover { background: var(--surface-2); }
 
-    .table-wrap { overflow-x: auto; margin: 12px 0 24px; border: 1px solid var(--line); border-radius: 8px; }
+    .table-wrap { overflow-x: auto; margin: 12px 0 24px; }
+    .table-wrap table { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
     thead th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
@@ -92,7 +93,7 @@
     figcaption { padding: 8px 12px; font-size: 13px; color: var(--muted); }
     figcaption b { color: var(--fg); font-weight: 600; }
 
-    .note { padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 8px 8px 0; max-width: 72ch; }
+    .note { padding: 14px 18px; border: 1px solid #4e4636; background: #1d1b17; border-radius: 8px; max-width: 72ch; }
     footer { margin-top: 64px; color: var(--muted); font-size: 14px; }
 
     @media (max-width: 720px) {
