@@ -1,83 +1,170 @@
 /* Навігатор репо — службовий інструмент, не частина продукту.
-   Нейтральний стиль; усі класи з префіксом repo-nav / nav-, щоб не перетинатися зі сторінками. */
+   Білий фон, Inter 13px, бірюзові активні стани. Вкладені рівні — з тонкою
+   напрямною лінією зліва, а не з відступами-сходами.
+   Навігатор — окремий елемент: живе в Shadow DOM хоста #repo-nav-host,
+   тож CSS сторінок його не чіпає і він однаковий на всіх сторінках.
+   Цей файл вантажиться двічі: у сторінку (лише відступ body) і в shadow root (решта). */
+:host { all: initial; }
 .repo-nav {
-  --nav-w: 240px;
-  --nav-bg: #f6f6f6;
-  --nav-fg: #333;
-  --nav-muted: #888;
-  --nav-line: #e2e2e2;
-  --nav-hover: #ebebeb;
-  --nav-current-bg: #e0e0e0;
-  --nav-current-fg: #000;
+  --nav-w: 256px;
+  --nav-bg: #ffffff;
+  --nav-fg: #1d1d1d;
+  --nav-text: #3d3d3d;
+  --nav-muted: #8a8a8a;
+  --nav-line: #ececec;
+  --nav-hover: #f4f4f4;
+  --nav-active: #0f766e;
+  --nav-active-strong: #115e59;
+  --nav-active-bg: #e8f4f1;
 
   position: fixed;
   inset: 0 auto 0 0;
   width: var(--nav-w);
   overflow-y: auto;
   box-sizing: border-box;
-  padding: 12px 8px 24px;
+  padding: 8px 12px 32px;
   background: var(--nav-bg);
-  color: var(--nav-fg);
+  color: var(--nav-text);
   border-right: 1px solid var(--nav-line);
-  font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 400 13px/1.35 "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
   z-index: 1000;
 }
 
-@media (prefers-color-scheme: dark) {
-  .repo-nav {
-    --nav-bg: #1c1c1c;
-    --nav-fg: #ccc;
-    --nav-muted: #777;
-    --nav-line: #2e2e2e;
-    --nav-hover: #262626;
-    --nav-current-bg: #333;
-    --nav-current-fg: #fff;
-  }
-}
+body.has-repo-nav { margin-left: var(--nav-w, 256px); }
 
-body.has-repo-nav { margin-left: 240px; }
-
+/* Рядок заголовка: підпис зліва, кнопка згортання справа */
 .repo-nav-head {
-  display: block;
-  padding: 6px 8px 10px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid var(--nav-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0 -6px 4px 0;
+  padding: 0 0 0 30px;
   color: var(--nav-muted);
   font-size: 11px;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  text-decoration: none;
 }
+.repo-nav .repo-nav-collapse {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--nav-muted);
+  cursor: pointer;
+}
+.repo-nav .repo-nav-collapse svg { display: block; transition: transform .15s ease; }
+.repo-nav .repo-nav-collapse:hover { background: var(--nav-hover); color: var(--nav-fg); }
+.repo-nav .repo-nav-collapse:focus-visible { outline: 2px solid var(--nav-active); outline-offset: -2px; color: var(--nav-active); }
+
+/* Згорнутий стан: вузька смуга з кнопкою «>» */
+.repo-nav.is-collapsed { width: 56px; padding: 8px 6px; overflow: hidden; }
+.repo-nav.is-collapsed .repo-nav-head { padding: 0; margin: 0; justify-content: center; }
+.repo-nav.is-collapsed .repo-nav-collapse svg { transform: rotate(180deg); }
+body.has-repo-nav.repo-nav-collapsed { margin-left: 56px; }
 
 .repo-nav .nav-list { list-style: none; margin: 0; padding: 0; }
+.repo-nav .nav-list > li + li { margin-top: 1px; }
+.repo-nav > .nav-list > li + li { margin-top: 4px; }
 
-.repo-nav .nav-branch { margin-top: 10px; }
-
-.repo-nav .nav-branch-label {
-  padding: 4px 8px;
-  color: var(--nav-muted);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+/* Вкладений рівень: напрямна під шевроном батька */
+.repo-nav .nav-list .nav-list {
+  margin: 2px 0 4px 10px;
+  padding-left: 0;
+  border-left: 1px solid var(--nav-line);
 }
+
+.repo-nav .nav-row { display: flex; align-items: center; gap: 0; padding-left: 0; }
+.repo-nav .nav-row.is-leaf { padding-left: 20px; }
+
+.repo-nav .nav-toggle {
+  flex: none;
+  width: 20px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nav-muted);
+  cursor: pointer;
+}
+.repo-nav .nav-toggle::before {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin: auto;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform .15s ease;
+}
+.repo-nav .nav-toggle[aria-expanded="true"]::before { transform: rotate(45deg) translate(-1px, -1px); }
+.repo-nav .nav-toggle:hover { color: var(--nav-active); }
 
 .repo-nav .nav-link {
+  flex: 1;
+  min-width: 0;
   display: block;
-  padding: 4px 8px 4px calc(8px + var(--depth, 0) * 14px);
-  border-radius: 4px;
-  color: inherit;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--nav-text);
   text-decoration: none;
+  transition: background-color .12s ease, color .12s ease;
 }
-.repo-nav .nav-link:hover { background: var(--nav-hover); }
-.repo-nav .nav-link:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.repo-nav > .nav-list > li > .nav-row > .nav-link { color: var(--nav-fg); font-weight: 500; }
+.repo-nav .nav-list .nav-list .nav-link { color: var(--nav-text); }
+.repo-nav .nav-list .nav-list .nav-list .nav-link { color: #5c5c5c; }
+
+.repo-nav .nav-link:hover { background: var(--nav-hover); color: var(--nav-fg); }
+.repo-nav .nav-link:focus-visible,
+.repo-nav .nav-toggle:focus-visible { outline: 2px solid var(--nav-active); outline-offset: -2px; }
+
 .repo-nav .nav-link[aria-current="page"] {
-  background: var(--nav-current-bg);
-  color: var(--nav-current-fg);
+  background: var(--nav-active-bg);
+  color: var(--nav-active-strong);
   font-weight: 600;
+}
+.repo-nav .nav-link[aria-current="location"] {
+  color: var(--nav-active);
+  font-weight: 600;
+  background: transparent;
+}
+.repo-nav [hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .repo-nav .nav-toggle::before, .repo-nav .nav-link, .repo-nav .repo-nav-collapse svg { transition: none; }
 }
 
 /* Вузький екран: меню над сторінкою, а не збоку. */
 @media (max-width: 720px) {
   .repo-nav { position: static; width: auto; max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--nav-line); }
   body.has-repo-nav { margin-left: 0; }
+  .repo-nav.is-collapsed { width: auto; padding: 4px 12px; }
+  body.has-repo-nav.repo-nav-collapsed { margin-left: 0; }
+  .repo-nav.is-collapsed .repo-nav-head { justify-content: flex-end; }
 }
+
+/* Гілка без своєї сторінки («Екрани», розділи груп): підпис, клік згортає */
+.repo-nav .nav-branch { cursor: pointer; user-select: none; }
+/* Іконка вузла верхнього рівня (icon у tree.js) */
+.repo-nav .nav-icon { flex: none; width: 18px; height: 18px; margin-right: 10px; vertical-align: -3px; }
+/* Згорнутий навігатор: рейка з іконками верхнього рівня (назва — у title) */
+.repo-nav.is-collapsed > .nav-list .nav-list,
+.repo-nav.is-collapsed .nav-toggle { display: none; }
+.repo-nav.is-collapsed .nav-row,
+.repo-nav.is-collapsed .nav-row.is-leaf { padding-left: 0; justify-content: center; }
+.repo-nav.is-collapsed > .nav-list .nav-link {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; font-size: 0;
+}
+.repo-nav.is-collapsed .nav-icon { margin: 0; }
+.repo-nav.is-collapsed .nav-link.is-here { background: var(--nav-active-bg); color: var(--nav-active); }

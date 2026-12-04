@@ -4,26 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Показ — ресерч</title>
-  <link rel="stylesheet" href="../_nav/nav.css">
-  <script src="../_nav/tree.js"></script>
-  <script src="../_nav/nav.js" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612041200">
+  <script src="../_nav/tree.js?v=202612041200"></script>
+  <script src="../_nav/nav.js?v=202612041200" defer></script>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #111214;
-      --surface: #191a1d;
-      --surface-2: #202125;
-      --line: #2c2d32;
-      --fg: #e6e4df;
-      --muted: #9a9890;
-      --accent: #d9c7a3;
-      --warn: #e2b46a;
-      --ok: #9cc4a0;
-    }
-    /* Навігатор на цій сторінці теж темний, незалежно від системної теми. */
-    .repo-nav {
-      --nav-bg: #161719; --nav-fg: #ccc; --nav-muted: #777; --nav-line: #2a2b2f;
-      --nav-hover: #222327; --nav-current-bg: #2e2f34; --nav-current-fg: #fff;
+      color-scheme: light;
+      --bg: #f8f8f8;
+      --surface: #ffffff;
+      --surface-2: #efefef;
+      --line: #d7d7d7;
+      --fg: #1d1d1d;
+      --muted: #5b5b5b;
+      --accent: #5c5c5c;
+      --link: #0f766e;
+      --link-hover: #115e59;
+      --warn: #5e5e5e;
+      --ok: #5b5b5b;
     }
     * { box-sizing: border-box; }
     body {
@@ -32,16 +29,16 @@
       color: var(--fg);
       font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    main { max-width: 1120px; padding: 40px 32px 96px; }
+    main { max-width: none; padding: 40px 32px 96px; }
     h1 { margin: 0 0 4px; font-size: 32px; letter-spacing: -0.01em; }
     h2 {
       margin: 64px 0 8px; padding-top: 16px; border-top: 1px solid var(--line);
       font-size: 24px;
     }
-    h2 .num { color: var(--muted); font-weight: 400; margin-right: 8px; }
     h3 { margin: 32px 0 8px; font-size: 18px; }
-    p, ul, ol { max-width: 72ch; }
-    a { color: var(--accent); }
+    p, ul, ol { max-width: none; }
+    a { color: var(--link); text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent); text-underline-offset: 2px; }
+    a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
     .lead { color: var(--muted); margin: 0 0 24px; }
     .toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
     .toc a {
@@ -64,7 +61,7 @@
     .ref {
       display: inline-block; padding: 0 5px; margin: 0 1px; border-radius: 4px;
       background: var(--surface-2); border: 1px solid var(--line);
-      color: var(--muted); font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted); font: 12px/1.5 "Inter", ui-sans-serif, system-ui, sans-serif;
       text-decoration: none; vertical-align: 1px;
     }
     .ref:hover { color: var(--fg); }
@@ -75,25 +72,25 @@
       display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px;
       border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
     }
-    .tag.public { color: var(--ok); border-color: #3b5240; }
+    .tag.public { color: var(--ok); border-color: #c3c3c3; }
     .tag.own { color: var(--muted); }
-    .tag.brief { color: var(--accent); border-color: #4e4636; }
+    .tag.brief { color: var(--accent); border-color: #c0c0c0; }
 
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 12px 0 24px; }
     .card { padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
     .card h4 { margin: 0 0 6px; font-size: 16px; }
     .card p { margin: 0 0 8px; font-size: 15px; }
     .card .label { color: var(--muted); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; margin: 10px 0 2px; }
-    .card.dont { border-color: #5a4a2c; }
+    .card.dont { border-color: #c4c4c4; }
 
     .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 12px 0 24px; }
     figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
     figure a { display: block; }
-    figure img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #000; }
+    figure img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #efefef; }
     figcaption { padding: 8px 12px; font-size: 13px; color: var(--muted); }
     figcaption b { color: var(--fg); font-weight: 600; }
 
-    .note { padding: 14px 18px; border: 1px solid #4e4636; background: #1d1b17; border-radius: 8px; max-width: 72ch; }
+    .note { padding: 14px 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; }
     footer { margin-top: 64px; color: var(--muted); font-size: 14px; }
 
     @media (max-width: 720px) {
@@ -101,6 +98,8 @@
       h1 { font-size: 26px; }
     }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/type.css?v=8">
 </head>
 <body>
 <main>
@@ -108,15 +107,6 @@
   <p class="lead">Зведення кроків 03–06. Дані зібрано 2026-10-22, доповнено 2026-10-29 (стори, відгуки, демо-відео). Джерело тексту —
     <a href="https://github.com/denysosadchyi/pokaz-05-05/blob/main/research/research.md">research/research.md</a>,
     бриф — <a href="https://github.com/denysosadchyi/pokaz-05-05/blob/main/CLAUDE.md">CLAUDE.md</a>.</p>
-
-  <ul class="toc">
-    <li><a href="#sources">Звідки дані</a></li>
-    <li><a href="#competitors">1 · Конкуренти</a></li>
-    <li><a href="#benchmark">2 · Бенчмарк</a></li>
-    <li><a href="#patterns">3 · Патерни</a></li>
-    <li><a href="#conclusions">4 · Висновки</a></li>
-    <li><a href="#refs">Джерела</a></li>
-  </ul>
 
   <h2 id="sources">Звідки дані</h2>
   <div class="table-wrap"><table>
@@ -132,7 +122,7 @@
     «<span class="nc">Дані не підтверджені</span>» — твердження без зібраного джерела.</p>
 
   <!-- ─────────────── 1 ─────────────── -->
-  <h2 id="competitors"><span class="num">1</span>Конкуренти</h2>
+  <h2 id="competitors">Конкуренти</h2>
   <p>Повна версія — <a href="https://github.com/denysosadchyi/pokaz-05-05/blob/main/research/notes/04-matrix.md">notes/04-matrix.md</a>.</p>
 
   <h3>Кого порівнювали</h3>
@@ -245,7 +235,7 @@
   </ol>
 
   <!-- ─────────────── 2 ─────────────── -->
-  <h2 id="benchmark"><span class="num">2</span>Бенчмарк</h2>
+  <h2 id="benchmark">Бенчмарк</h2>
   <p>Повна версія — <a href="https://github.com/denysosadchyi/pokaz-05-05/blob/main/research/notes/05-benchmark.md">notes/05-benchmark.md</a>.</p>
 
   <h3>Вимір: «Завершення задачі»</h3>
@@ -318,7 +308,7 @@
   </div>
 
   <!-- ─────────────── 3 ─────────────── -->
-  <h2 id="patterns"><span class="num">3</span>Патерни</h2>
+  <h2 id="patterns">Патерни</h2>
   <p>Повна версія — <a href="https://github.com/denysosadchyi/pokaz-05-05/blob/main/research/notes/06-patterns.md">notes/06-patterns.md</a>.</p>
 
   <h3>Обраний патерн: пряма форма з контекстом, де фото — рівноправне джерело цифр</h3>
@@ -345,7 +335,7 @@
   <p>Приклади застосування п'яти патернів у notes/06-patterns.md подано без джерел — <span class="nc">дані не підтверджені</span>.</p>
 
   <!-- ─────────────── 4 ─────────────── -->
-  <h2 id="conclusions"><span class="num">4</span>Висновки: прогалини → гіпотези</h2>
+  <h2 id="conclusions">Висновки: прогалини → гіпотези</h2>
   <p>Формат: <em>Якщо ми зробимо X, то Y, бо Z. Перевіримо: …</em></p>
   <div class="table-wrap"><table>
     <thead><tr><th>#</th><th>Прогалина ринку</th><th>Гіпотеза</th><th>Звідки випливає</th></tr></thead>
