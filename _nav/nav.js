@@ -70,7 +70,7 @@
       if (depth === 0 && node.icon && ICONS[node.icon]) {
         a.title = node.title;
         if (containsHere(node)) a.classList.add("is-here");
-        a.insertAdjacentHTML("afterbegin", '<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[node.icon] + '</svg>');
+        a.insertAdjacentHTML("afterbegin", '<svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[node.icon] + '</svg>');
       } else if (depth === 0 && window.console) console.warn("nav: вузол верхнього рівня без icon:", node.title);
       var key = node.href || "branch:" + node.title;
 
