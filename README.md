@@ -1,27 +1,37 @@
 # Показ
 
-Особистий кабінет побутового споживача електроенергії: внести показ лічильника,
-знати суму, сплатити, зрозуміти споживання й дізнатися про відключення —
-за хвилину на місяць.
+**Ресерч:** [research.md](research/research.md) · [research.html на сайті](https://denysosadchyi.github.io/pokaz-05/research/research.html) · деталі — у розділі [«Ресерч»](#ресерч).
 
-- **Для кого:** власники й орендарі квартир і будинків, 25–65, часто з кількома
-  об'єктами (батьки, дача).
-- **MVP:** показ (вручну + фото) → сума → оплата; кілька об'єктів; історія й
-  «чому стільки»; планові відключення.
-- **Платформа:** desktop-first веб, далі адаптив.
-- **Стек:** ванільні HTML + CSS (+ мінімум JS), фейкові дані в `localStorage`.
-- **Характер:** тиха ясність — світло, спокійно, великі цифри, на «ви».
+Особистий кабінет побутового споживача електроенергії. Користувач вносить
+показ лічильника, бачить суму і сплачує, розуміє своє споживання й дізнається
+про відключення.
 
-Репо: https://github.com/denysosadchyi/pokaz-05 · Сайт: https://denysosadchyi.github.io/pokaz-05/
+**Мета:** щомісячна рутина зі світлом займає хвилину і не лишає питань
+«чи прийняли показ», «скільки платити» і «чому стільки».
 
-## Індекс артефактів
-- [index.html](index.html) — стартова сторінка з описом продукту
-- [CLAUDE.md](CLAUDE.md) — повний бриф і правила роботи в репо
-- [research/research.md](research/research.md) — зведення досліджень 03–06: конкуренти, бенчмарк, патерн, гіпотези
-- [research/research.html](research/research.html) — те саме зведення як сторінка зі скрінами · [на сайті](https://denysosadchyi.github.io/pokaz-05/research/research.html)
-- [research/](research/) — дослідження; [research/screens/](research/screens/) — скриншоти референсів
-- [research/notes/03-competitors.md](research/notes/03-competitors.md) — конкуренти: хард, софт, аспіраційні
-- [research/notes/04-matrix.md](research/notes/04-matrix.md) — матриця 5 конкурентів, патерни, питання до PM (скріни `research/screens/04-*`)
-- [research/notes/05-benchmark.md](research/notes/05-benchmark.md) — бенчмарк виміру «як задача завершується»: критерії, 4 продукти, механізми для MVP (скріни `research/screens/05-*`)
-- [research/notes/06-patterns.md](research/notes/06-patterns.md) — 5 UX-патернів ключової задачі і вибір під наш контекст
-- [_nav/tree.js](_nav/tree.js) — дерево сторінок навігатора (`nav.js`, `nav.css` поруч)
+- **Для кого:** власники й орендарі квартир і будинків, 25–65 років, часто з кількома об'єктами (батьки, дача).
+- **Ключова задача:** внести показ (вручну або за фото) і знати суму.
+- **Модель:** кабінет одного постачальника; багато об'єктів і багато людей з ролями (власник, учасник, спостерігач).
+- **Платформа:** десктопний веб, далі адаптив до телефона.
+- **Стек прототипу:** React + Vite + TypeScript, дані на моках.
+
+Повний бриф: [CLAUDE.md](CLAUDE.md).
+
+Репо: https://github.com/denysosadchyi/pokaz-05 · сайт (GitHub Pages): https://denysosadchyi.github.io/pokaz-05/
+
+## Ресерч
+
+- [research/research.md](research/research.md) — зведення: конкуренти, бенчмарк, патерни, висновки-гіпотези
+- [research/research.html](research/research.html) · [на сайті](https://denysosadchyi.github.io/pokaz-05/research/research.html) — те саме односторінковою HTML-сторінкою зі скрінами
+- Проміжні кроки: [03 · конкуренти](research/notes/03-competitors.md) · [04 · матриця, стори й відгуки](research/notes/04-matrix.md) · [05 · бенчмарк](research/notes/05-benchmark.md) · [06 · UX-патерни](research/notes/06-patterns.md)
+- [research/screens/](research/screens/) — скріни; [індекс джерел](research/screens/README.md)
+
+## Артефакти
+
+| Артефакт | Що це |
+|----------|-------|
+| [CLAUDE.md](CLAUDE.md) | Продуктовий бриф і правила роботи в репо (навігатор, імена) |
+| [index.html](index.html) · [на сайті](https://denysosadchyi.github.io/pokaz-05/) | Стартова сторінка з навігатором |
+| [_nav/tree.js](_nav/tree.js) | Дерево сторінок — реєстр для навігатора |
+| [_nav/nav.js](_nav/nav.js) · [_nav/nav.css](_nav/nav.css) | Скрипт і стилі бокового меню |
+| [research/](research/) | Дослідження (див. розділ «Ресерч» вище) |

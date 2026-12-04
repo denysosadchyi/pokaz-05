@@ -1,70 +1,61 @@
-/*
- * Навігатор репо. Підключення на кожній HTML-сторінці:
- *   <body data-root="../">            ← шлях від сторінки до кореня репо ("./" для кореня)
- *   <link rel="stylesheet" href="{root}_nav/nav.css">
- *   <script src="{root}_nav/tree.js"></script>
- *   <script src="{root}_nav/nav.js"></script>   ← в кінці <body>
- * Працює і з диска (file://), і на GitHub Pages.
- */
+// Навігатор: будує бокове меню з window.NAV_TREE (_nav/tree.js).
+// Сторінка вказує корінь репо через <html data-root="../"> (для кореня — "./").
 (function () {
+  var root = document.documentElement.getAttribute("data-root") || "./";
   var tree = window.NAV_TREE || [];
-  var body = document.body;
-  var root = body.getAttribute("data-root") || "./";
-  if (root && root.slice(-1) !== "/") root += "/";
-  var rootUrl = new URL(root, location.href);
 
-  function norm(url) {
-    var p = decodeURIComponent(url.pathname);
-    if (p.slice(-1) === "/") p += "index.html";
-    return url.protocol + "//" + url.host + p;
+  // Нормалізуємо адресу: без query/hash, ".../" і ".../index.html" — одне й те саме.
+  function normalize(href) {
+    var u = new URL(href, location.href);
+    var path = u.pathname.replace(/\/index\.html$/, "/");
+    return u.protocol + "//" + u.host + decodeURI(path);
   }
-  var here = norm(new URL(location.href));
+  var here = normalize(location.href);
 
-  function renderPages(pages, depth) {
+  function renderList(nodes, depth) {
     var ul = document.createElement("ul");
-    ul.className = "repo-nav__list";
-    pages.forEach(function (page) {
+    ul.className = "nav-list";
+    nodes.forEach(function (node) {
       var li = document.createElement("li");
-      var a = document.createElement("a");
-      var target = new URL(page.href, rootUrl);
-      a.href = target.href;
-      a.textContent = page.title;
-      a.className = "repo-nav__link";
-      a.style.setProperty("--depth", depth);
-      if (norm(target) === here) {
-        a.classList.add("is-current");
-        a.setAttribute("aria-current", "page");
+      if (node.branch) {
+        li.className = "nav-branch";
+        var label = document.createElement("div");
+        label.className = "nav-branch-label";
+        label.textContent = node.branch;
+        li.appendChild(label);
+      } else {
+        var a = document.createElement("a");
+        a.className = "nav-link";
+        a.href = root + node.href;
+        a.textContent = node.title;
+        a.style.setProperty("--depth", depth);
+        if (normalize(a.href) === here) a.setAttribute("aria-current", "page");
+        li.appendChild(a);
       }
-      li.appendChild(a);
-      if (page.children && page.children.length) {
-        li.appendChild(renderPages(page.children, depth + 1));
+      if (node.children && node.children.length) {
+        li.appendChild(renderList(node.children, node.branch ? depth : depth + 1));
       }
       ul.appendChild(li);
     });
     return ul;
   }
 
-  var nav = document.createElement("nav");
-  nav.className = "repo-nav";
-  nav.setAttribute("aria-label", "Навігатор репо");
+  function mount() {
+    var nav = document.createElement("nav");
+    nav.className = "repo-nav";
+    nav.setAttribute("aria-label", "Сторінки репо");
+    var head = document.createElement("div");
+    head.className = "repo-nav-head";
+    head.textContent = "Показ · репо";
+    nav.appendChild(head);
+    nav.appendChild(renderList(tree, 0));
+    document.body.insertBefore(nav, document.body.firstChild);
+    document.body.classList.add("has-repo-nav");
+  }
 
-  var home = document.createElement("a");
-  home.className = "repo-nav__title";
-  home.href = new URL("index.html", rootUrl).href;
-  home.textContent = "Показ · репо";
-  nav.appendChild(home);
-
-  tree.forEach(function (group) {
-    var section = document.createElement("section");
-    section.className = "repo-nav__branch";
-    var h = document.createElement("h2");
-    h.className = "repo-nav__branch-title";
-    h.textContent = group.branch;
-    section.appendChild(h);
-    section.appendChild(renderPages(group.pages || [], 0));
-    nav.appendChild(section);
-  });
-
-  body.insertBefore(nav, body.firstChild);
-  body.classList.add("has-repo-nav");
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mount);
+  } else {
+    mount();
+  }
 })();

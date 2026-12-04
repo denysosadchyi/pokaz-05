@@ -1,50 +1,48 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-root="./">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Показ — огляд продукту</title>
-  <link rel="stylesheet" href="./_nav/nav.css">
+  <title>Показ — репо продукту</title>
+  <link rel="stylesheet" href="_nav/nav.css">
+  <script src="_nav/tree.js"></script>
+  <script src="_nav/nav.js" defer></script>
   <style>
-    .overview { max-width: 680px; padding: 40px 48px; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #222; }
-    .overview h1 { margin: 0 0 8px; font-size: 28px; }
-    .overview .lead { margin: 0 0 28px; font-size: 18px; color: #444; }
-    .overview h2 { margin: 28px 0 8px; font-size: 16px; }
-    .overview ul { margin: 0; padding-left: 20px; }
-    .overview dl { margin: 0; }
-    .overview dt { font-weight: 600; margin-top: 12px; }
-    .overview dd { margin: 0; color: #444; }
+    :root { color-scheme: light dark; }
+    body {
+      font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #222;
+      background: #fff;
+    }
+    @media (prefers-color-scheme: dark) { body { color: #ddd; background: #121212; } }
+    main { max-width: 680px; padding: 32px 24px 64px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .lead { margin: 0 0 24px; font-size: 18px; }
+    ul { padding-left: 20px; }
+    a { color: inherit; }
   </style>
 </head>
-<body data-root="./">
-  <main class="overview">
+<body>
+  <main>
     <h1>Показ</h1>
-    <p class="lead">Особистий кабінет побутового споживача електроенергії: внести показ лічильника, знати суму, сплатити, зрозуміти споживання й дізнатися про планові відключення.</p>
+    <p class="lead">Особистий кабінет побутового споживача електроенергії: внести показ
+      лічильника, знати суму й сплатити, розуміти своє споживання, знати про відключення.</p>
 
-    <dl>
-      <dt>Мета</dt>
-      <dd>Щомісячна рутина зі світлом займає хвилину і не лишає питань «чи прийняли показ», «скільки платити» і «чому стільки».</dd>
-      <dt>Для кого</dt>
-      <dd>Власники й орендарі квартир і приватних будинків, 25–65; частина веде ще рахунок батьків чи дачі. Головне — ясність і спокій.</dd>
-      <dt>Ключова задача</dt>
-      <dd>Внести показ лічильника і знати суму.</dd>
-      <dt>Платформа</dt>
-      <dd>Десктопний веб (desktop-first), далі адаптив до телефона.</dd>
-    </dl>
+    <p><strong>Мета:</strong> щомісячна рутина зі світлом займає хвилину і не лишає питань
+      «Чи прийняли мій показ?», «Скільки платити?», «Чому стільки?»</p>
 
-    <h2>Обсяг MVP</h2>
     <ul>
-      <li>Показ: вручну або фото лічильника, чіткий стан «прийнято»</li>
-      <li>Сума до сплати й оплата з кабінету</li>
-      <li>Кілька об'єктів: квартира, батьки, дача</li>
-      <li>Історія споживання і «чому стільки»</li>
-      <li>Планові відключення за адресою</li>
+      <li><strong>Для кого:</strong> власники й орендарі квартир і приватних будинків, 25–65 років;
+        частина веде ще й рахунок батьків чи дачі.</li>
+      <li><strong>Ключова задача:</strong> внести показ — вручну або за фото — і одразу знати суму.</li>
+      <li><strong>Модель:</strong> кабінет одного постачальника; багато об'єктів і багато людей
+        з ролями (власник рахунку, учасник, спостерігач).</li>
+      <li><strong>Платформа:</strong> desktop-first, далі адаптив до телефона (360 px+).</li>
+      <li><strong>Стек прототипу:</strong> React + Vite + TypeScript, дані на моках.</li>
     </ul>
 
-    <h2>Характер</h2>
-    <p>Тиха ясність: світлий теплий фон, один спокійний акцент, великі цифри, тексти на «ви».</p>
+    <p>Ресерч — <a href="research/research.html">research.html</a>.</p>
+    <p>Повний бриф — <a href="https://github.com/denysosadchyi/pokaz-05-05/blob/main/CLAUDE.md">CLAUDE.md</a>, індекс артефактів — <a href="https://github.com/denysosadchyi/pokaz-05-05/blob/main/README.md">README.md</a>.</p>
   </main>
-  <script src="./_nav/tree.js"></script>
-  <script src="./_nav/nav.js"></script>
 </body>
 </html>
